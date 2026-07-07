@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pixel Networks — Website Audit & Redesign Proposal | Webazi Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#f4f7fa;color:#0D1B3E;}
+:root{--navy:#0D1B3E;--orange:#FF6B00;--red:#FF3B3B;--green:#00C853;--light:#F4F7FA;--border:#e0e8f0;--grey:#5A6272;}
+
+/* PAGE */
+.page{max-width:860px;margin:0 auto;background:#fff;box-shadow:0 4px 32px rgba(0,0,0,.1);}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#0D1B3E 0%,#1a2d5a 100%);padding:48px 52px;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,107,0,.15),transparent 70%);}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:36px;}
+.from-badge{background:rgba(255,107,0,.15);border:1px solid rgba(255,107,0,.3);color:#FF6B00;padding:6px 16px;border-radius:25px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+.date-badge{color:rgba(255,255,255,.45);font-size:.78rem;}
+.header h1{font-size:1.9rem;font-weight:900;color:#fff;line-height:1.2;margin-bottom:10px;}
+.header h1 span{color:#FF6B00;}
+.header p{color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.7;}
+.header-meta{display:flex;gap:32px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);}
+.hmeta{font-size:.78rem;color:rgba(255,255,255,.45);}
+.hmeta strong{color:#fff;display:block;font-size:.85rem;}
+
+/* GREETING */
+.greeting{padding:40px 52px;border-bottom:2px solid var(--light);}
+.greeting p{color:var(--grey);line-height:1.85;font-size:.93rem;margin-bottom:14px;}
+.greeting p strong{color:var(--navy);}
+
+/* SECTION */
+.sec{padding:36px 52px;border-bottom:1px solid var(--border);}
+.sec-label{display:inline-flex;align-items:center;gap:8px;background:var(--light);border-left:4px solid var(--orange);padding:8px 16px;border-radius:0 8px 8px 0;font-size:.75rem;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;}
+.sec h2{font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:16px;}
+
+/* AUDIT ISSUES */
+.issue{display:flex;gap:16px;padding:16px 18px;border-radius:12px;margin-bottom:12px;align-items:flex-start;}
+.issue.critical{background:#fff5f5;border:1px solid #ffd5d5;}
+.issue.warning{background:#fffbf0;border:1px solid #ffe8b0;}
+.issue.info{background:#f0f8ff;border:1px solid #b8d9f0;}
+.issue-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.critical .issue-icon{background:#FF3B3B;color:#fff;}
+.warning .issue-icon{background:#FFB800;color:#fff;}
+.info .issue-icon{background:#0090D9;color:#fff;}
+.issue-body h4{font-size:.88rem;font-weight:700;margin-bottom:4px;}
+.critical .issue-body h4{color:#c0392b;}
+.warning .issue-body h4{color:#b8860b;}
+.info .issue-body h4{color:#0066aa;}
+.issue-body p{font-size:.82rem;color:var(--grey);line-height:1.65;}
+
+/* SCORE */
+.score-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.score-card{background:var(--light);border-radius:14px;padding:20px;text-align:center;}
+.score-num{font-size:1.8rem;font-weight:900;margin-bottom:4px;}
+.score-label{font-size:.72rem;color:var(--grey);font-weight:600;}
+.score-bad{color:#FF3B3B;}
+.score-ok{color:#FFB800;}
+.score-good{color:#00C853;}
+
+/* PROPOSAL */
+.proposal{background:linear-gradient(135deg,#0D1B3E,#1a2d5a);padding:40px 52px;}
+.proposal h2{font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:8px;}
+.proposal .sub{color:rgba(255,255,255,.55);font-size:.88rem;margin-bottom:28px;}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.feat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px;display:flex;gap:12px;align-items:flex-start;}
+.feat-icon{width:36px;height:36px;background:rgba(255,107,0,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#FF6B00;font-size:.9rem;flex-shrink:0;}
+.feat h4{font-size:.85rem;font-weight:700;color:#fff;margin-bottom:3px;}
+.feat p{font-size:.77rem;color:rgba(255,255,255,.45);line-height:1.5;}
+
+/* PRICING */
+.pricing-box{background:rgba(255,107,0,.1);border:2px solid rgba(255,107,0,.3);border-radius:16px;padding:28px;margin-bottom:28px;}
+.pricing-box h3{color:#FF6B00;font-weight:700;font-size:1rem;margin-bottom:16px;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.86rem;}
+.price-row:last-child{border:none;}
+.price-row span{color:rgba(255,255,255,.6);}
+.price-row strong{color:#fff;}
+.price-total{background:rgba(255,107,0,.2);border-radius:10px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.price-total span{color:rgba(255,255,255,.7);font-size:.9rem;font-weight:600;}
+.price-total strong{color:#FF6B00;font-size:1.3rem;font-weight:900;}
+
+/* TIMELINE */
+.timeline{margin-bottom:28px;}
+.tline{display:flex;gap:14px;margin-bottom:12px;align-items:flex-start;}
+.tline-num{width:32px;height:32px;background:linear-gradient(135deg,#FF6B00,#FF9A3C);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900;color:#fff;flex-shrink:0;}
+.tline-body h4{color:#fff;font-size:.86rem;font-weight:700;}
+.tline-body p{color:rgba(255,255,255,.45);font-size:.78rem;}
+
+/* CTA */
+.cta-box{background:rgba(255,255,255,.06);border-radius:14px;padding:24px;text-align:center;}
+.cta-box p{color:rgba(255,255,255,.6);font-size:.85rem;margin-bottom:16px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-orange{background:linear-gradient(135deg,#FF6B00,#FF9A3C);color:#fff;padding:13px 28px;border-radius:25px;text-decoration:none;font-weight:700;font-size:.88rem;}
+.btn-wa{background:#25D366;color:#fff;padding:13px 28px;border-radius:25px;text-decoration:none;font-weight:700;font-size:.88rem;}
+
+/* FOOTER */
+.footer{padding:28px 52px;background:var(--light);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.footer p{font-size:.78rem;color:var(--grey);}
+.footer strong{color:var(--navy);}
+
+@media(max-width:600px){
+  .header,.greeting,.sec,.proposal,.footer{padding:28px 24px;}
+  .score-row{grid-template-columns:1fr 1fr;}
+  .features-grid{grid-template-columns:1fr;}
+  .header-meta{flex-wrap:wrap;gap:16px;}
+  .header-top{flex-direction:column;gap:10px;}
+}
+@media print{
+  body{background:#fff;}
+  .page{box-shadow:none;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <span class="from-badge">From: Webazi Digital Solutions</span>
+      <span class="date-badge">July 2025</span>
+    </div>
+    <h1>Website Audit & Redesign<br/>Proposal for <span>Pixel Networks</span></h1>
+    <p>A professional review of pixelnetworks.net and a detailed proposal to rebuild it into a high-converting, modern website that matches the quality of your internet services.</p>
+    <div class="header-meta">
+      <div class="hmeta"><strong>Prepared By</strong>Joab Irungu Ndego</div>
+      <div class="hmeta"><strong>Agency</strong>Webazi Digital Solutions</div>
+      <div class="hmeta"><strong>For</strong>Pixel Networks Ltd</div>
+      <div class="hmeta"><strong>Website</strong>pixelnetworks.net</div>
+    </div>
+  </div>
+
+  <!-- GREETING -->
+  <div class="greeting">
+    <p>Dear <strong>Pixel Networks Team,</strong></p>
+    <p>My name is <strong>Joab Ndego</strong>, founder of <strong>Webazi Digital Solutions</strong> — a web design and digital marketing agency based in Westlands, Nairobi. I recently visited your website at <strong>pixelnetworks.net</strong> and I was genuinely impressed by the scope of services you offer — from CDN and colocation to fibre internet across Nairobi and its environs.</p>
+    <p>However, I noticed that your current website does not fully reflect the professionalism and credibility of your brand. I have conducted a thorough audit and I believe there are several critical issues that may be costing you leads, credibility, and revenue every single day. I have put together this detailed report along with a proposal to rebuild your website into something truly worthy of Pixel Networks.</p>
+    <p>I hope you find this review valuable and I look forward to the possibility of working together.</p>
+  </div>
+
+  <!-- SCORE OVERVIEW -->
+  <div class="sec">
+    <div class="sec-label"><i class="fas fa-chart-bar"></i> Audit Score Overview</div>
+    <h2>Current Website Performance Scores</h2>
+    <div class="score-row">
+      <div class="score-card"><div class="score-num score-bad">3/10</div><div class="score-label">Visual Design</div></div>
+      <div class="score-card"><div class="score-num score-bad">4/10</div><div class="score-label">Mobile Experience</div></div>
+      <div class="score-card"><div class="score-num score-ok">5/10</div><div class="score-label">Content Quality</div></div>
+      <div class="score-card"><div class="score-num score-bad">3/10</div><div class="score-label">Conversion Rate</div></div>
+    </div>
+    <p style="color:var(--grey);font-size:.85rem;line-height:1.7;">These scores are based on a manual audit of your website against industry standards for ISPs and technology companies in Kenya. A score below 5 in any category typically means you are losing potential clients before they even read about your services.</p>
+  </div>
+
+  <!-- CRITICAL ISSUES -->
+  <div class="sec">
+    <div class="sec-label"><i class="fas fa-exclamation-triangle"></i> Critical Issues</div>
+    <h2>What Is Hurting Your Business Right Now</h2>
+
+    <div class="issue critical">
+      <div class="issue-icon"><i class="fas fa-times"></i></div>
+      <div class="issue-body">
+        <h4>Built on Wix — Severely Limiting Your SEO & Performance</h4>
+        <p>Your website is built on Wix (visible in your page source: <em>meta-generator: Wix.com</em>). Wix sites load slowly, have bloated code, and rank significantly lower on Google compared to custom-built websites. This alone may be costing you 50+ organic visitors per month who would otherwise find you searching "internet provider Syokimau" or "fibre internet Kitengela."</p>
+      </div>
+    </div>
+
+    <div class="issue critical">
+      <div class="issue-icon"><i class="fas fa-times"></i></div>
+      <div class="issue-body">
+        <h4>No Pricing Information — Visitors Leave Without Enquiring</h4>
+        <p>Your website does not display any pricing packages for home or business internet. Studies show that 70% of B2C visitors leave a service website if pricing is not visible. Potential customers in Syokimau, Kitengela and Mlolongo are comparing multiple ISPs — without pricing, they will choose a competitor who is transparent.</p>
+      </div>
+    </div>
+
+    <div class="issue critical">
+      <div class="issue-icon"><i class="fas fa-times"></i></div>
+      <div class="issue-body">
+        <h4>Zero Mobile Optimisation — 80% of Your Visitors Use Phones</h4>
+        <p>The website is not properly optimised for mobile. Text overlaps, images are misaligned, and the navigation is difficult to use on a smartphone. Given that over 80% of internet users in Kenya browse on mobile, this is a critical failure that is directly impacting your enquiry rate.</p>
+      </div>
+    </div>
+
+    <div class="issue critical">
+      <div class="issue-icon"><i class="fas fa-times"></i></div>
+      <div class="issue-body">
+        <h4>No WhatsApp Integration — Your Primary Customer Channel Ignored</h4>
+        <p>There is no WhatsApp button on your website despite it being the primary communication channel for Kenyan consumers. Your phone number is listed in plain text at the bottom of the page — most mobile users will not copy and dial it. A floating WhatsApp button alone could increase enquiries by 40%.</p>
+      </div>
+    </div>
+
+    <div class="issue critical">
+      <div class="issue-icon"><i class="fas fa-times"></i></div>
+      <div class="issue-body">
+        <h4>Social Media Links Point to a Different Brand</h4>
+        <p>Your Facebook, LinkedIn, and Twitter links in the footer all point to <strong>Fastnet Air Fiber</strong> — not Pixel Networks. This is a significant credibility issue. Visitors who click your social links land on a completely different company's page, destroying trust instantly.</p>
+      </div>
+    </div>
+
+    <div class="issue warning">
+      <div class="issue-icon"><i class="fas fa-exclamation"></i></div>
+      <div class="issue-body">
+        <h4>Outdated Copyright Year — "© 2023 by Pixel Networks LTD"</h4>
+        <p>Your footer shows © 2023, which is now two years out of date. This small detail signals to visitors that the website is neglected and may cause them to question whether your business is still active or updated.</p>
+      </div>
+    </div>
+
+    <div class="issue warning">
+      <div class="issue-icon"><i class="fas fa-exclamation"></i></div>
+      <div class="issue-body">
+        <h4>Navigation Links Are Broken — "Programs" and "Blog" Go Nowhere</h4>
+        <p>Two of your main footer navigation links — <strong>Programs</strong> and <strong>Blog</strong> — point to the homepage instead of actual pages. This signals an incomplete website and frustrates visitors looking for more information.</p>
+      </div>
+    </div>
+
+    <div class="issue warning">
+      <div class="issue-icon"><i class="fas fa-exclamation"></i></div>
+      <div class="issue-body">
+        <h4>No Coverage Map or Visual Service Area</h4>
+        <p>You mention serving Nairobi, Machakos, Mlolongo, Joska, Malaa, Isinya, Lukenya and more — but there is no interactive map or visual showing your coverage area. Potential customers cannot quickly verify if you serve their location, so they leave without enquiring.</p>
+      </div>
+    </div>
+
+    <div class="issue warning">
+      <div class="issue-icon"><i class="fas fa-exclamation"></i></div>
+      <div class="issue-body">
+        <h4>Weak Call-to-Action Strategy</h4>
+        <p>Your primary CTA is "Get Started" but it leads to a simple contact form with no urgency, no incentive, and no explanation of what happens next. A high-converting CTA should include "Get Connected in 48 Hours" with a WhatsApp shortcut and a phone number click-to-call button.</p>
+      </div>
+    </div>
+
+    <div class="issue info">
+      <div class="issue-icon"><i class="fas fa-info"></i></div>
+      <div class="issue-body">
+        <h4>No Customer Testimonials or Case Studies</h4>
+        <p>Despite serving 120+ businesses and 1,000+ homesteads, there is not a single customer review or testimonial on your website. Social proof is one of the most powerful conversion tools for ISPs — potential customers want to know their neighbours are already connected and happy.</p>
+      </div>
+    </div>
+
+    <div class="issue info">
+      <div class="issue-icon"><i class="fas fa-info"></i></div>
+      <div class="issue-body">
+        <h4>No Online Support or Live Chat</h4>
+        <p>Existing customers have no way to log a support ticket, check their account, or get help online. Adding a simple support page or WhatsApp support channel would significantly improve customer retention and reduce churn.</p>
+      </div>
+    </div>
+
+    <div class="issue info">
+      <div class="issue-icon"><i class="fas fa-info"></i></div>
+      <div class="issue-body">
+        <h4>Generic Stock Photography Throughout</h4>
+        <p>Every image on your website is a generic stock photo of cables and routers. No real photos of your team, your installations, your equipment or your actual customers. Authentic photography builds far more trust with local customers than stock images.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPOSAL -->
+  <div class="proposal">
+    <div class="sec-label" style="background:rgba(255,107,0,.15);border-color:#FF6B00;color:#FF6B00;margin-bottom:12px;"><i class="fas fa-rocket"></i> Our Proposal</div>
+    <h2>A New Pixel Networks Website — Built to Convert</h2>
+    <p class="sub">We propose rebuilding pixelnetworks.net from the ground up — same domain, fresh design, modern technology. No Wix, no templates, pure custom code built specifically for an ISP operating in Kenya.</p>
+
+    <!-- FEATURES -->
+    <div class="features-grid">
+      <div class="feat"><div class="feat-icon"><i class="fas fa-mobile-alt"></i></div><div><h4>Fully Mobile-First Design</h4><p>Built for Android & iPhone from the ground up — perfect on every screen size.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-tags"></i></div><div><h4>Transparent Pricing Packages</h4><p>Home, Business & Enterprise plans clearly displayed with speeds and prices in KES.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fab fa-whatsapp"></i></div><div><h4>WhatsApp Integration</h4><p>Floating WhatsApp button + click-to-connect for instant lead capture.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Interactive Coverage Map</h4><p>Google Maps embed showing all areas you serve — Syokimau, Kitengela, Mlolongo etc.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-search"></i></div><div><h4>Full SEO Optimisation</h4><p>Rank for "internet provider Syokimau", "fibre internet Kitengela" and more.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-star"></i></div><div><h4>Customer Testimonials Section</h4><p>Showcase your 120+ business clients and 1,000+ homesteads as social proof.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-bolt"></i></div><div><h4>Fast Loading — No Wix Bloat</h4><p>Custom-coded, lightning fast. Google rewards fast sites with higher rankings.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-headset"></i></div><div><h4>Support Portal / Contact</h4><p>Dedicated support page with WhatsApp, email, phone and ticket form.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-moon"></i></div><div><h4>Dark / Light Mode</h4><p>Modern UX that visitors expect from a premium tech company.</p></div></div>
+      <div class="feat"><div class="feat-icon"><i class="fas fa-chart-line"></i></div><div><h4>Google Analytics Integration</h4><p>Track every visitor, lead source and conversion from day one.</p></div></div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="pricing-box">
+      <h3><i class="fas fa-file-invoice" style="margin-right:8px;"></i> Investment</h3>
+      <div class="price-row"><span>Custom Website Design & Development (up to 8 pages)</span><strong>KES 35,000</strong></div>
+      <div class="price-row"><span>Full SEO Optimisation + Google Search Console Setup</span><strong>KES 10,000</strong></div>
+      <div class="price-row"><span>WhatsApp Integration + Coverage Map + Testimonials</span><strong>Included</strong></div>
+      <div class="price-row"><span>Google Analytics + JSON-LD Structured Data</span><strong>Included</strong></div>
+      <div class="price-row"><span>30-Day Post-Launch Support</span><strong>Included</strong></div>
+      <div class="price-row"><span>Domain Migration (keep pixelnetworks.net)</span><strong>Included</strong></div>
+      <div class="price-total">
+        <span>Total Investment (One-Time)</span>
+        <strong>KES 45,000</strong>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+      <h3 style="color:#fff;font-size:.95rem;font-weight:700;margin-bottom:16px;"><i class="fas fa-clock" style="color:#FF6B00;margin-right:8px;"></i> Delivery Timeline — 10 Working Days</h3>
+      <div class="tline"><div class="tline-num">1</div><div class="tline-body"><h4>Days 1–2 — Discovery & Design</h4><p>Wireframes, colour scheme, content structure shared for your approval</p></div></div>
+      <div class="tline"><div class="tline-num">2</div><div class="tline-body"><h4>Days 3–7 — Development</h4><p>Full custom build — all pages, WhatsApp, map, pricing, testimonials</p></div></div>
+      <div class="tline"><div class="tline-num">3</div><div class="tline-body"><h4>Days 8–9 — Review & Revisions</h4><p>Staging link shared, up to 2 rounds of revisions included</p></div></div>
+      <div class="tline"><div class="tline-num">4</div><div class="tline-body"><h4>Day 10 — Launch</h4><p>Live on pixelnetworks.net + 30 days free support begins</p></div></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <p>Ready to give Pixel Networks the website it deserves? Let's jump on a quick 20-minute call or chat on WhatsApp to discuss your vision and get started.</p>
+      <div class="cta-btns">
+        <a href="mailto:joab8291@gmail.com" class="btn-orange"><i class="fas fa-envelope"></i> joab8291@gmail.com</a>
+        <a href="https://wa.me/254729914983?text=Hi%20Joab!%20I%20saw%20your%20Pixel%20Networks%20proposal%20and%20I%27m%20interested" class="btn-wa"><i class="fab fa-whatsapp"></i> +254 729 914 983</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <p><strong>Joab Irungu Ndego</strong> — Webazi Digital Solutions</p>
+      <p>Westlands, Nairobi · webazidigital.com · joab8291@gmail.com</p>
+    </div>
+    <p style="font-size:.75rem;color:#bbb;">Confidential proposal prepared exclusively for Pixel Networks Ltd</p>
+  </div>
+
+</div>
+
+<script>
+// Print-friendly
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='p') window.print();
+});
+</script>
+</body>
+</html>
